@@ -1,0 +1,12 @@
+flowchart LR
+  Dev[Developer Workstation\nLocal project folder] --> VS[Visual Studio Code\nEdit HTML/CSS/JS]
+  VS --> GHD[GitHub Desktop\nClone, stage, commit, push]
+  GHD --> GitHub[GitHub Repository\nSource control]
+  GitHub --> CP[AWS CodePipeline\nSource + Deploy stages]
+  CP --> S3[Amazon S3 Bucket\nPrivate origin + Block Public Access]
+  S3 -->|Origin Access Control only| CF[Amazon CloudFront\nCDN + HTTPS]
+  ACM[AWS Certificate Manager\nTLS certificate] --> CF
+  WAF[AWS WAF\nEdge security controls] --> CF
+  R53[Amazon Route 53\nDNS hosted zone + alias records] --> CF
+  Users[End Users\npoulmhiripiri.co.uk] --> R53
+  CF --> Users
